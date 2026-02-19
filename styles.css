@@ -1,0 +1,447 @@
+/* ============================================
+   SODA TIERLIST – Premium Dark Mode Stylesheet
+   ============================================ */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: #252540;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b8;
+  --text-muted: #6c6c80;
+  --accent-primary: #6c5ce7;
+  --accent-glow: rgba(108, 92, 231, 0.3);
+  --success: #00cec9;
+  --danger: #ff6b6b;
+  --warning: #fdcb6e;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --tier-label-width: 90px;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header --- */
+#app-header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-bottom: 1px solid var(--border-glass);
+  padding: 28px 24px 24px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+}
+
+.header-content {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+#app-header h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #dfe6e9, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.category-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-select-wrapper label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#category-select {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+#category-select:hover,
+#category-select:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn-icon {
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-glass);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+/* --- Score Banner --- */
+.score-banner {
+  background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+  padding: 14px 24px;
+  text-align: center;
+  animation: slideDown 0.4s ease;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+
+.score-banner.hidden {
+  display: none;
+}
+
+.score-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.score-emoji {
+  font-size: 1.6rem;
+}
+
+.score-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --- Tierlist --- */
+#tierlist {
+  max-width: 960px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tier-row {
+  display: flex;
+  min-height: 80px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.tier-row.drag-over {
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 20px var(--accent-glow), 0 0 30px var(--accent-glow);
+}
+
+.tier-label {
+  width: var(--tier-label-width);
+  min-width: var(--tier-label-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  color: #1a1a2e;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  user-select: none;
+}
+
+.tier-letter {
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tier-range {
+  font-size: 0.55rem;
+  font-weight: 700;
+  opacity: 0.7;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.tier-dropzone {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  min-height: 70px;
+  transition: background var(--transition-fast);
+}
+
+/* --- Soda Pool --- */
+#soda-pool-section {
+  max-width: 960px;
+  margin: 28px auto 60px;
+  padding: 0 16px;
+}
+
+.pool-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.soda-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg-glass);
+  border: 2px dashed var(--border-glass);
+  border-radius: var(--radius-lg);
+  min-height: 100px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.soda-pool.drag-over {
+  border-color: var(--accent-primary);
+  background: rgba(108, 92, 231, 0.05);
+}
+
+.soda-pool:empty::after {
+  content: "All sodas placed! Hit Submit to check your answers.";
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  align-self: center;
+}
+
+/* --- Soda Card --- */
+.soda-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  background: #ffffff;
+  border: 2px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  user-select: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  animation: fadeIn 0.3s ease;
+  overflow: hidden;
+}
+
+.soda-card:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.soda-card:active {
+  cursor: grabbing;
+}
+
+.soda-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.9);
+}
+
+.soda-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* --- Result borders (persist after submit) --- */
+.soda-card.guess-correct {
+  border-color: rgba(0, 206, 201, 0.6);
+  box-shadow: 0 0 10px rgba(0, 206, 201, 0.2);
+}
+
+.soda-card.guess-wrong {
+  border-color: rgba(255, 107, 107, 0.6);
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  #app-header {
+    padding: 20px 14px 18px;
+  }
+
+  #app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  :root {
+    --tier-label-width: 60px;
+  }
+
+  .tier-letter {
+    font-size: 1.3rem;
+  }
+
+  .tier-range {
+    font-size: 0.5rem;
+  }
+
+  .soda-card {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+  }
+
+  .tier-dropzone {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .soda-pool {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .results-modal {
+    padding: 20px;
+  }
+}

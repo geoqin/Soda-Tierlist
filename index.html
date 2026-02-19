@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soda Tierlist – Guess the Rankings</title>
+  <meta name="description"
+    content="Drag-and-drop soda brands into tier rankings based on sugar content. How well do you know your sodas?" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-content">
+      <h1>🥤 Soda Tierlist</h1>
+      <p class="subtitle" id="category-description">Rank these sodas by sugar content per 12oz (355mL) can — from
+        zero-sugar to
+        liquid candy.
+      </p>
+      <div class="controls">
+        <div class="category-select-wrapper">
+          <label for="category-select">Ranking by:</label>
+          <select id="category-select">
+            <option value="sugar" selected>Sugar Content</option>
+            <!-- Future categories added here dynamically -->
+          </select>
+        </div>
+        <div class="header-buttons">
+          <button id="btn-submit" class="btn btn-primary" disabled>
+            <span class="btn-icon">✅</span> Submit Guess
+          </button>
+          <button id="btn-reset" class="btn btn-secondary">
+            <span class="btn-icon">🔄</span> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Score banner (hidden by default) -->
+  <div id="score-banner" class="score-banner hidden">
+    <div class="score-content">
+      <span class="score-emoji" id="score-emoji">🎯</span>
+      <span class="score-text" id="score-text">You scored 0/13</span>
+      <button id="btn-show-answers" class="btn btn-secondary btn-small">👁️ Show Answers</button>
+      <button id="btn-try-again" class="btn btn-primary btn-small">Try Again</button>
+    </div>
+  </div>
+
+  <!-- Tierlist Grid -->
+  <main id="tierlist">
+    <div class="tier-row" data-tier="S">
+      <div class="tier-label" style="background: #a8d8ea;">
+        <span class="tier-letter">S</span>
+        <span class="tier-range" id="range-S"></span>
+      </div>
+      <div class="tier-dropzone" id="tier-S"></div>
+    </div>
+    <div class="tier-row" data-tier="A">
+      <div class="tier-label" style="background: #fdcb6e;">
+        <span class="tier-letter">A</span>
+        <span class="tier-range" id="range-A"></span>
+      </div>
+      <div class="tier-dropzone" id="tier-A"></div>
+    </div>
+    <div class="tier-row" data-tier="B">
+      <div class="tier-label" style="background: #ffeaa7;">
+        <span class="tier-letter">B</span>
+        <span class="tier-range" id="range-B"></span>
+      </div>
+      <div class="tier-dropzone" id="tier-B"></div>
+    </div>
+    <div class="tier-row" data-tier="C">
+      <div class="tier-label" style="background: #55efc4;">
+        <span class="tier-letter">C</span>
+        <span class="tier-range" id="range-C"></span>
+      </div>
+      <div class="tier-dropzone" id="tier-C"></div>
+    </div>
+    <div class="tier-row" data-tier="D">
+      <div class="tier-label" style="background: #74b9ff;">
+        <span class="tier-letter">D</span>
+        <span class="tier-range" id="range-D"></span>
+      </div>
+      <div class="tier-dropzone" id="tier-D"></div>
+    </div>
+    <div class="tier-row" data-tier="F">
+      <div class="tier-label" style="background: #ff7675;">
+        <span class="tier-letter">F</span>
+        <span class="tier-range" id="range-F"></span>
+      </div>
+      <div class="tier-dropzone" id="tier-F"></div>
+    </div>
+  </main>
+
+  <!-- Soda Pool -->
+  <section id="soda-pool-section">
+    <h2 class="pool-title">🧃 Drag sodas into the tiers above</h2>
+    <div id="soda-pool" class="soda-pool"></div>
+  </section>
+
+  <script src="sodas.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
