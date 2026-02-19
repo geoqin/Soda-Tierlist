@@ -2,7 +2,7 @@
 
 Drag-and-drop soda tier ranking game. Guess which tier each soda belongs to based on sugar content, then check your answers.
 
-**[Play it live →](https://geoqin.github.io/soda-tierlist/)**
+**[Play it live →](https://geoqin.github.io/Soda-Tierlist/)**
 
 ## Features
 - 🎯 16 real soda brands with logos
